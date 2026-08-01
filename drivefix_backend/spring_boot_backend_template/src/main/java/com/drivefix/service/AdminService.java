@@ -21,6 +21,8 @@ public interface AdminService {
 
 	List<AdminServiceDTO> getAllServices();
 	AdminServiceDTO createService(AdminServiceDTO dto);
+
+	void deleteService(Long id);
 	
 	
 	

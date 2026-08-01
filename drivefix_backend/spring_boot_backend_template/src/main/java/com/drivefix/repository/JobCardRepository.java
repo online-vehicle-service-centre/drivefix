@@ -10,4 +10,5 @@ import com.drivefix.entities.JobCard;
 @Repository
 public interface JobCardRepository extends JpaRepository<JobCard, Long> {
     List<JobCard> findByCustomerId(Long customerId);
+    boolean existsByServiceId(Long serviceId);
 }

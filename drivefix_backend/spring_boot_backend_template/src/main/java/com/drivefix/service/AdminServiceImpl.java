@@ -11,6 +11,7 @@ import com.drivefix.dto.AdminShopDTO;
 import com.drivefix.dto.UserResponseDTO;
 import com.drivefix.entities.ServiceCenter;
 import com.drivefix.entities.Services;
+import com.drivefix.exception.ResourceInUseException;
 import com.drivefix.exception.ResourceNotFoundException;
 import com.drivefix.mapper.UserMapper;
 import com.drivefix.repository.JobCardRepository;
@@ -134,5 +135,20 @@ public class AdminServiceImpl implements AdminService {
 				.serviceCenterName(savedService.getServiceCenter().getShopName())
 				.build();
 	}
+	
+	
+	
+	@Override
+    public void deleteService(Long id) {
+        Services service = servicesRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Service not found with id: " + id));
+
+        if (jobCardRepository.existsByServiceId(id)) {
+            throw new ResourceInUseException("Cannot delete service because it is used in existing job cards.");
+        }
+
+        servicesRepository.delete(service);
+    }
+	
 
 }

@@ -19,3 +19,5 @@ public class AdminServiceDTO {
     private Long serviceCenterId;
     private String serviceCenterName;
 }
+
+
