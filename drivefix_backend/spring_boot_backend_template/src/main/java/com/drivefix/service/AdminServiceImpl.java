@@ -8,11 +8,16 @@ import org.springframework.stereotype.Service;
 import com.drivefix.dto.AdminDashboardDTO;
 import com.drivefix.dto.AdminServiceDTO;
 import com.drivefix.dto.AdminShopDTO;
+import com.drivefix.dto.BookingResponseDTO;
 import com.drivefix.dto.UserResponseDTO;
+import com.drivefix.entities.JobCard;
 import com.drivefix.entities.ServiceCenter;
 import com.drivefix.entities.Services;
+import com.drivefix.enums.BookingStatus;
+import com.drivefix.exception.BadRequestException;
 import com.drivefix.exception.ResourceInUseException;
 import com.drivefix.exception.ResourceNotFoundException;
+import com.drivefix.mapper.BookingMapper;
 import com.drivefix.mapper.UserMapper;
 import com.drivefix.repository.JobCardRepository;
 import com.drivefix.repository.ServiceCenterRepository;
@@ -27,15 +32,13 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class AdminServiceImpl implements AdminService {
 	
-	
 	private final UserRepository userRepository;
 	private final ServiceCenterRepository serviceCenterRepository;
 	private final ServicesRepository servicesRepository;
 	private final JobCardRepository jobCardRepository;
 	
-	
 	private final UserMapper userMapper;
-	
+	private final BookingMapper bookingMapper;
 	
 	@Override
     @Transactional(readOnly = true)
@@ -56,8 +59,6 @@ public class AdminServiceImpl implements AdminService {
                 .collect(Collectors.toList());
     }
 
-	
-	
 	@Override
     public void deleteUser(Long id) {
         if (!userRepository.existsById(id)) {
@@ -65,7 +66,6 @@ public class AdminServiceImpl implements AdminService {
         }
         userRepository.deleteById(id);
     }
-	
 	
 	@Override
     @Transactional(readOnly = true)
@@ -84,7 +84,6 @@ public class AdminServiceImpl implements AdminService {
                         .build())
                 .collect(Collectors.toList());
     }
-	
 	
 	@Override
     public void approveShop(Long id) {
@@ -136,8 +135,6 @@ public class AdminServiceImpl implements AdminService {
 				.build();
 	}
 	
-	
-	
 	@Override
     public void deleteService(Long id) {
         Services service = servicesRepository.findById(id)
@@ -150,5 +147,49 @@ public class AdminServiceImpl implements AdminService {
         servicesRepository.delete(service);
     }
 	
+	@Override
+    @Transactional(readOnly = true)
+    public List<BookingResponseDTO> getAllBookings() {
+        return jobCardRepository.findAll().stream()
+                .map(bookingMapper::toBookingResponseDTO)
+                .collect(Collectors.toList());
+    }
 
+	@Override
+	@Transactional(readOnly = true)
+	public BookingResponseDTO getBookingById(Long id) {
+		if (id == null || id <= 0) {
+			throw new BadRequestException("Booking ID must be a positive integer");
+		}
+		JobCard jobCard = jobCardRepository.findById(id)
+				.orElseThrow(() -> new ResourceNotFoundException("Booking not found with id: " + id));
+		return bookingMapper.toBookingResponseDTO(jobCard);
+	}
+
+	@Override
+	public BookingResponseDTO updateBookingStatus(Long id, BookingStatus status) {
+		if (id == null || id <= 0) {
+			throw new BadRequestException("Booking ID must be a positive integer");
+		}
+		if (status == null) {
+			throw new BadRequestException("Booking status cannot be null");
+		}
+		JobCard jobCard = jobCardRepository.findById(id)
+				.orElseThrow(() -> new ResourceNotFoundException("Booking not found with id: " + id));
+
+		jobCard.setStatus(status);
+		JobCard updatedJobCard = jobCardRepository.save(jobCard);
+		return bookingMapper.toBookingResponseDTO(updatedJobCard);
+	}
+
+	@Override
+	public void deleteBooking(Long id) {
+		if (id == null || id <= 0) {
+			throw new BadRequestException("Booking ID must be a positive integer");
+		}
+		JobCard jobCard = jobCardRepository.findById(id)
+				.orElseThrow(() -> new ResourceNotFoundException("Booking not found with id: " + id));
+
+		jobCardRepository.delete(jobCard);
+	}
 }

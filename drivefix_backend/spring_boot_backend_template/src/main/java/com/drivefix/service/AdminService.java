@@ -5,7 +5,9 @@ import java.util.List;
 import com.drivefix.dto.AdminDashboardDTO;
 import com.drivefix.dto.AdminServiceDTO;
 import com.drivefix.dto.AdminShopDTO;
+import com.drivefix.dto.BookingResponseDTO;
 import com.drivefix.dto.UserResponseDTO;
+import com.drivefix.enums.BookingStatus;
 
 public interface AdminService {
 
@@ -23,11 +25,12 @@ public interface AdminService {
 	AdminServiceDTO createService(AdminServiceDTO dto);
 
 	void deleteService(Long id);
-	
-	
-	
-	
-	
-	
 
+	List<BookingResponseDTO> getAllBookings();
+
+	BookingResponseDTO getBookingById(Long id);
+
+	BookingResponseDTO updateBookingStatus(Long id, BookingStatus status);
+
+	void deleteBooking(Long id);
 }
