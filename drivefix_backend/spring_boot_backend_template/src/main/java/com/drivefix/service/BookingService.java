@@ -1,5 +1,8 @@
 package com.drivefix.service;
 
-public interface BookingService {
+import com.drivefix.dto.BookingRequestDTO;
+import com.drivefix.dto.BookingResponseDTO;
 
+public interface BookingService {
+	BookingResponseDTO createBooking(Long userId, BookingRequestDTO dto);
 }
