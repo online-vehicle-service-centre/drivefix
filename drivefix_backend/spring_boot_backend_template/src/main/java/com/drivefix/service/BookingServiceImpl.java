@@ -79,4 +79,20 @@ public class BookingServiceImpl implements BookingService {
         JobCard savedJobCard = jobCardRepository.save(jobCard);
         return bookingMapper.toBookingResponseDTO(savedJobCard);
     }
+    
+    @Override
+    @Transactional(readOnly = true)
+    public List<BookingResponseDTO> getBookingsByUserId(Long userId) {
+        User customer = userRepository.findById(userId)
+                .orElseThrow(() -> new ResourceNotFoundException("Customer not found with id: " + userId));
+
+        if (customer.getRole() != Role.ROLE_CUSTOMER) {
+            throw new ResourceNotFoundException("User with id: " + userId + " is not a customer");
+        }
+
+        return jobCardRepository.findByCustomerId(userId)
+                .stream()
+                .map(bookingMapper::toBookingResponseDTO)
+                .collect(Collectors.toList());
+    }
 }

@@ -1,9 +1,12 @@
 package com.drivefix.controller;
 
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -47,5 +50,26 @@ public class BookingController {
 	                .body(ApiResponse.success(
 	                        "Service booking created successfully",
 	                        response));
+	    }
+	 
+	 /* Desc - Get all bookings of a specific customer
+	     * URI - /api/users/{userId}/bookings
+	     * Method - GET
+	     * Input - userId : path var
+	     * Successful Resp - SC 200 + ApiResponse<List<BookingResponseDTO>>
+	     * Error Resp - SC 400 if userId is invalid (<= 0)
+	     * Error Resp - SC 404 if customer not found or user is not a customer
+	     */
+	    @GetMapping("/users/{userId}/bookings")
+	    public ResponseEntity<ApiResponse<List<BookingResponseDTO>>> getBookingsByUserId(
+	            @PathVariable @Min(value = 1, message = "User ID must be a positive integer") Long userId) {
+
+	        List<BookingResponseDTO> bookings =
+	                bookingService.getBookingsByUserId(userId);
+
+	        return ResponseEntity.ok(
+	                ApiResponse.success(
+	                        "Bookings retrieved successfully",
+	                        bookings));
 	    }
 }
