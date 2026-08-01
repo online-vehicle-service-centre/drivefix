@@ -1,6 +1,6 @@
-package com.backend.entities;
+package com.drivefix.entities;
 
-import com.backend.enums.BookingStatus;
+import com.drivefix.enums.BookingStatus;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
