@@ -103,4 +103,27 @@ public class BookingServiceImpl implements BookingService {
                 .orElseThrow(() -> new ResourceNotFoundException("Booking/JobCard not found with id: " + bookingId));
         return bookingMapper.toBookingResponseDTO(jobCard);
     }
+    
+    @Override
+    public void cancelBooking(Long bookingId) {
+        JobCard jobCard = jobCardRepository.findById(bookingId)
+                .orElseThrow(() -> new ResourceNotFoundException("Booking/JobCard not found with id: " + bookingId));
+
+        if (jobCard.getStatus() == BookingStatus.CANCELLED) {
+            throw new IllegalStateException("Booking with id: " + bookingId + " is already cancelled");
+        }
+
+        if (jobCard.getStatus() == BookingStatus.IN_PROGRESS ||
+            jobCard.getStatus() == BookingStatus.COMPLETED ||
+            jobCard.getStatus() == BookingStatus.DELIVERED) {
+            throw new IllegalStateException("Cannot cancel booking with current status: " + jobCard.getStatus());
+        }
+
+        if (jobCard.getStatus() == BookingStatus.REJECTED) {
+            throw new IllegalStateException("Cannot cancel a booking that was already rejected by the repair shop");
+        }
+
+        jobCard.setStatus(BookingStatus.CANCELLED);
+        jobCardRepository.save(jobCard);
+    }
 }

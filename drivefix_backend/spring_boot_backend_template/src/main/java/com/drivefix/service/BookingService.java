@@ -11,4 +11,6 @@ public interface BookingService {
 	List<BookingResponseDTO> getBookingsByUserId(Long userId);
 	
 	BookingResponseDTO getBookingById(Long bookingId);
+	
+	void cancelBooking(Long bookingId);
 }

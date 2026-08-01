@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -92,5 +93,24 @@ public class BookingController {
 	                ApiResponse.success(
 	                        "Booking details retrieved successfully",
 	                        booking));
+	    }
+	    
+	    /* Desc - Cancel an existing service booking
+	     * URI - /api/bookings/{bookingId}/cancel
+	     * Method - PUT
+	     * Input - bookingId : path var
+	     * Successful Resp - SC 200 + ApiResponse<String>
+	     * Error Resp - SC 400 if booking is already cancelled, rejected, in-progress, or completed
+	     * Error Resp - SC 404 if booking not found
+	     */
+	    @PutMapping("/bookings/{bookingId}/cancel")
+	    public ResponseEntity<ApiResponse<String>> cancelBooking(
+	            @PathVariable @Min(value = 1, message = "Booking ID must be a positive integer") Long bookingId) {
+
+	        bookingService.cancelBooking(bookingId);
+
+	        return ResponseEntity.ok(
+	                ApiResponse.success(
+	                        "Booking cancelled successfully"));
 	    }
 }
