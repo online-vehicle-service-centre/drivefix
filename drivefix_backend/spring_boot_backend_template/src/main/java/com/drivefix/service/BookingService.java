@@ -9,4 +9,6 @@ public interface BookingService {
 	BookingResponseDTO createBooking(Long userId, BookingRequestDTO dto);
 	
 	List<BookingResponseDTO> getBookingsByUserId(Long userId);
+	
+	BookingResponseDTO getBookingById(Long bookingId);
 }

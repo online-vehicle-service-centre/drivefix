@@ -72,4 +72,25 @@ public class BookingController {
 	                        "Bookings retrieved successfully",
 	                        bookings));
 	    }
+	    
+	    /* Desc - Get complete details of a single booking (JobCard)
+	     * URI - /api/bookings/{bookingId}
+	     * Method - GET
+	     * Input - bookingId : path var
+	     * Successful Resp - SC 200 + ApiResponse<BookingResponseDTO>
+	     * Error Resp - SC 400 if bookingId is invalid (<= 0)
+	     * Error Resp - SC 404 if booking not found
+	     */
+	    @GetMapping("/bookings/{bookingId}")
+	    public ResponseEntity<ApiResponse<BookingResponseDTO>> getBookingById(
+	            @PathVariable @Min(value = 1, message = "Booking ID must be a positive integer") Long bookingId) {
+
+	        BookingResponseDTO booking =
+	                bookingService.getBookingById(bookingId);
+
+	        return ResponseEntity.ok(
+	                ApiResponse.success(
+	                        "Booking details retrieved successfully",
+	                        booking));
+	    }
 }

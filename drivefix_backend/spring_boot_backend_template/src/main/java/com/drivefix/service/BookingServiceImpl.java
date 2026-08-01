@@ -95,4 +95,12 @@ public class BookingServiceImpl implements BookingService {
                 .map(bookingMapper::toBookingResponseDTO)
                 .collect(Collectors.toList());
     }
+    
+    @Override
+    @Transactional(readOnly = true)
+    public BookingResponseDTO getBookingById(Long bookingId) {
+        JobCard jobCard = jobCardRepository.findById(bookingId)
+                .orElseThrow(() -> new ResourceNotFoundException("Booking/JobCard not found with id: " + bookingId));
+        return bookingMapper.toBookingResponseDTO(jobCard);
+    }
 }
