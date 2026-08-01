@@ -6,9 +6,11 @@ import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 
 import com.drivefix.dto.AdminDashboardDTO;
+import com.drivefix.dto.AdminServiceDTO;
 import com.drivefix.dto.AdminShopDTO;
 import com.drivefix.dto.UserResponseDTO;
 import com.drivefix.entities.ServiceCenter;
+import com.drivefix.entities.Services;
 import com.drivefix.exception.ResourceNotFoundException;
 import com.drivefix.mapper.UserMapper;
 import com.drivefix.repository.JobCardRepository;
@@ -90,9 +92,47 @@ public class AdminServiceImpl implements AdminService {
         shop.setApproved(true);
         serviceCenterRepository.save(shop);
     }
-	
-	
-	 
-	 
+
+	@Override
+	@Transactional(readOnly = true)
+	public List<AdminServiceDTO> getAllServices() {
+		return servicesRepository.findAll().stream()
+				.map(service -> AdminServiceDTO.builder()
+						.id(service.getId())
+						.serviceName(service.getServiceName())
+						.category(service.getCategory())
+						.price(service.getPrice())
+						.active(service.getActive())
+						.serviceCenterId(service.getServiceCenter() != null ? service.getServiceCenter().getId() : null)
+						.serviceCenterName(service.getServiceCenter() != null ? service.getServiceCenter().getShopName() : null)
+						.build())
+				.collect(Collectors.toList());
+	}
+
+	@Override
+	public AdminServiceDTO createService(AdminServiceDTO dto) {
+		ServiceCenter serviceCenter = serviceCenterRepository.findById(dto.getServiceCenterId())
+				.orElseThrow(() -> new ResourceNotFoundException("ServiceCenter not found with id: " + dto.getServiceCenterId()));
+
+		Services service = Services.builder()
+				.serviceName(dto.getServiceName())
+				.category(dto.getCategory())
+				.price(dto.getPrice())
+				.active(dto.getActive() != null ? dto.getActive() : true)
+				.serviceCenter(serviceCenter)
+				.build();
+
+		Services savedService = servicesRepository.save(service);
+
+		return AdminServiceDTO.builder()
+				.id(savedService.getId())
+				.serviceName(savedService.getServiceName())
+				.category(savedService.getCategory())
+				.price(savedService.getPrice())
+				.active(savedService.getActive())
+				.serviceCenterId(savedService.getServiceCenter().getId())
+				.serviceCenterName(savedService.getServiceCenter().getShopName())
+				.build();
+	}
 
 }
