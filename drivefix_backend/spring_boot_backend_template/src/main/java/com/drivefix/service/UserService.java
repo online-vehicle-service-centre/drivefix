@@ -1,6 +1,8 @@
 package com.drivefix.service;
 
 import com.drivefix.dto.ChangePasswordDTO;
+import com.drivefix.dto.LoginDTO;
+import com.drivefix.dto.LoginResponseDTO;
 import com.drivefix.dto.ProfileUpdateDTO;
 import com.drivefix.dto.UserRegistrationDTO;
 import com.drivefix.dto.UserResponseDTO;
@@ -16,5 +18,7 @@ public interface UserService {
 	UserResponseDTO updateUserProfile(Long id,ProfileUpdateDTO dto);
 	
 	void changePassword(Long id,ChangePasswordDTO dto);
+
+	LoginResponseDTO loginUser(LoginDTO dto);
 	
 }

@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.drivefix.dto.ApiResponse;
 import com.drivefix.dto.ChangePasswordDTO;
+import com.drivefix.dto.LoginDTO;
+import com.drivefix.dto.LoginResponseDTO;
 import com.drivefix.dto.ProfileUpdateDTO;
 import com.drivefix.dto.UserRegistrationDTO;
 import com.drivefix.dto.UserResponseDTO;
@@ -24,7 +26,7 @@ import lombok.RequiredArgsConstructor;
 @RestController
 @RequestMapping("/api")
 @RequiredArgsConstructor
-//@CrossOrigin(origins="*")
+@CrossOrigin(origins="*")
 
 public class UserController {
 	
@@ -45,9 +47,28 @@ public class UserController {
 		UserResponseDTO registeredUser = userService.registerUser(dto);
 		return ResponseEntity.status(HttpStatus.CREATED)
 				.body(ApiResponse.success("User register successfuly",registeredUser));
-		
-		
+			
 	}
+	
+	
+	/* Desc - Authenticate user using email and password
+	 * URI - /api/users/login
+	 * Method - POST
+	 * Input - LoginDTO (Request Body)
+	 * Successful Resp - SC 200 + ApiResponse<LoginResponseDTO>
+	 * Error Resp - SC 400 if request body validation fails
+	 * Error Resp - SC 401 if email or password is invalid
+	 * Error Resp - SC 403 if user account is inactive or disabled
+	 */
+	@PostMapping("/users/login")
+	public ResponseEntity<ApiResponse<LoginResponseDTO>> loginUser(
+	        @Valid @RequestBody LoginDTO dto) {
+
+	    LoginResponseDTO loginResponse = userService.loginUser(dto);
+	    return ResponseEntity.ok(ApiResponse.success("Login successful", loginResponse));
+	}
+	
+	
 	
 	/* Desc - Get user profile details by user ID
 	 * URI - /api/users/profile/{id}, /api/customer/profile/{id}
