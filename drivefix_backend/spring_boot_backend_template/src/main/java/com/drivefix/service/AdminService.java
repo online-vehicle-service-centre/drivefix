@@ -1,0 +1,26 @@
+package com.drivefix.service;
+
+import java.util.List;
+
+import com.drivefix.dto.AdminDashboardDTO;
+import com.drivefix.dto.AdminShopDTO;
+import com.drivefix.dto.UserResponseDTO;
+
+public interface AdminService {
+
+	AdminDashboardDTO getDashboardStats();
+
+	List<UserResponseDTO> getAllUsers();
+
+	void deleteUser(Long id);
+
+	List<AdminShopDTO> getAllShops();
+
+	void approveShop(Long id);
+	
+	
+	
+	
+	
+
+}
