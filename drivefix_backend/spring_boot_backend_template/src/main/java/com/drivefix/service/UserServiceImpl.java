@@ -3,6 +3,8 @@ package com.drivefix.service;
 import org.springframework.stereotype.Service;
 
 import com.drivefix.dto.ChangePasswordDTO;
+import com.drivefix.dto.LoginDTO;
+import com.drivefix.dto.LoginResponseDTO;
 import com.drivefix.dto.ProfileUpdateDTO;
 import com.drivefix.dto.UserRegistrationDTO;
 import com.drivefix.dto.UserResponseDTO;
@@ -47,6 +49,11 @@ public class UserServiceImpl implements UserService {
 		return userMapper.toUserResponseDTO(savedUser);
 		
 	}
+	@Override
+	public LoginResponseDTO loginUser(LoginDTO dto) {
+	    throw new UnsupportedOperationException("Login implementation is pending.");
+	}
+	
 	
 	
 	
