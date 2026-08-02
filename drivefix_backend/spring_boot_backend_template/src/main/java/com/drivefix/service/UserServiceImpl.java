@@ -107,6 +107,14 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void changePassword(Long id, ChangePasswordDTO dto) {
-        
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + id));
+
+        if (!passwordEncoder.matches(dto.getCurrentPassword(), user.getPassword())) {
+            throw new InvalidCredentialsException("Current password does not match");
+        }
+
+        user.setPassword(passwordEncoder.encode(dto.getNewPassword()));
+        userRepository.save(user);
     }
 }
