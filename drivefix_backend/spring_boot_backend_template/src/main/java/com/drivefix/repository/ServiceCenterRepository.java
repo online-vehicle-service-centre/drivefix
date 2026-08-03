@@ -1,17 +1,15 @@
 package com.drivefix.repository;
 
-import java.util.List;
-
+import com.drivefix.entities.ServiceCenter;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import com.drivefix.entities.ServiceCenter;
+import java.util.List;
 
 @Repository
 public interface ServiceCenterRepository extends JpaRepository<ServiceCenter, Long> {
-	
 
-	List<ServiceCenter> findByApprovedTrue();
-	java.util.Optional<ServiceCenter> findByOwnerId(Long ownerId);
-	
+    List<ServiceCenter> findByApprovedTrue();
+    java.util.Optional<ServiceCenter> findByOwnerId(Long ownerId);
 }
+

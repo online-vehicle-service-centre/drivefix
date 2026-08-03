@@ -12,7 +12,7 @@ import com.drivefix.enums.Role;
 import com.drivefix.exception.ResourceNotFoundException;
 import com.drivefix.mapper.BookingMapper;
 import com.drivefix.repository.JobCardRepository;
-import com.drivefix.repository.ServiceCenterRepository;
+//import com.drivefix.repository.ServiceCenterRepository;
 import com.drivefix.repository.ServicesRepository;
 import com.drivefix.repository.UserRepository;
 import com.drivefix.repository.VehicleRepository;
@@ -34,7 +34,7 @@ public class BookingServiceImpl implements BookingService {
     private final UserRepository userRepository;
     private final VehicleRepository vehicleRepository;
     private final ServicesRepository servicesRepository;
-    private final ServiceCenterRepository serviceCenterRepository;
+//    private final ServiceCenterRepository serviceCenterRepository;
     private final BookingMapper bookingMapper;
 
     @Override
@@ -60,8 +60,8 @@ public class BookingServiceImpl implements BookingService {
         Services service = servicesRepository.findById(dto.getServiceId())
                 .orElseThrow(() -> new ResourceNotFoundException("Service not found with id: " + dto.getServiceId()));
 
-        ServiceCenter repairShop = serviceCenterRepository.findById(dto.getServiceCenterId())
-                .orElseThrow(() -> new ResourceNotFoundException("Service Center not found with id: " + dto.getServiceCenterId()));
+//        ServiceCenter repairShop = serviceCenterRepository.findById(dto.getServiceCenterId())
+//                .orElseThrow(() -> new ResourceNotFoundException("Service Center not found with id: " + dto.getServiceCenterId()));
 
         JobCard jobCard = JobCard.builder()
                 .scheduleDate(dto.getScheduleDate())
@@ -73,7 +73,7 @@ public class BookingServiceImpl implements BookingService {
                 .customer(customer)
                 .vehicle(vehicle)
                 .service(service)
-                .repairShop(repairShop)
+//                .repairShop(repairShop)
                 .build();
 
         JobCard savedJobCard = jobCardRepository.save(jobCard);
